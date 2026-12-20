@@ -1,0 +1,43 @@
+{
+  "name": "supabase-rls-audit",
+  "version": "0.1.0",
+  "description": "See your Supabase app the way an attacker does: tables anyone can read with your public key, secret keys leaked into browser code, and open RLS policies in your migrations. One command, no database password. Made for Lovable, Bolt and other Supabase apps.",
+  "type": "module",
+  "bin": {
+    "supabase-rls-audit": "bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "supabase",
+    "rls",
+    "row-level-security",
+    "security",
+    "audit",
+    "lovable",
+    "bolt",
+    "postgrest",
+    "service-role",
+    "cli",
+    "github-action"
+  ],
+  "author": "Max",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maxos02/supabase-rls-audit.git"
+  },
+  "homepage": "https://github.com/maxos02/supabase-rls-audit#readme",
+  "bugs": "https://github.com/maxos02/supabase-rls-audit/issues",
+  "license": "MIT"
+}

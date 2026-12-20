@@ -1,0 +1,67 @@
+name: Supabase RLS Audit
+description: Find leaked Supabase secret keys, tables without RLS and open policies before they ship. Optional live check of what an anonymous visitor can read.
+author: Max
+branding:
+  icon: shield
+  color: green
+
+inputs:
+  path:
+    description: Project folder to scan.
+    default: .
+  fail-on:
+    description: Fail the job on findings at this level or worse (critical, high, medium, low, none).
+    default: high
+  probe:
+    description: Also run the live API check against your project ("true" to enable). Only for projects you own.
+    default: "false"
+  i-own-this-project:
+    description: Must be "true" when probe is enabled. Confirms you own the project or have written permission to test it.
+    default: "false"
+  url:
+    description: Project URL, e.g. https://abcd.supabase.co (default — found in your code).
+    default: ""
+  anon-key:
+    description: The public anon / publishable key (default — found in your code). Never pass the service_role / secret key.
+    default: ""
+  schemas:
+    description: Comma-separated exposed schemas.
+    default: public
+
+outputs:
+  report:
+    description: Path to the Markdown report.
+    value: ${{ steps.audit.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
+    - id: audit
+      shell: bash
+      env:
+        SRA_PATH: ${{ inputs.path }}
+        SRA_FAIL_ON: ${{ inputs.fail-on }}
+        SRA_PROBE: ${{ inputs.probe }}
+        SRA_OWN: ${{ inputs.i-own-this-project }}
+        SRA_SCHEMAS: ${{ inputs.schemas }}
+        SUPABASE_URL: ${{ inputs.url }}
+        SUPABASE_ANON_KEY: ${{ inputs.anon-key }}
+      run: |
+        args=("$SRA_PATH" --format md --out "$RUNNER_TEMP/supabase-rls-audit.md" --fail-on "$SRA_FAIL_ON" --schemas "$SRA_SCHEMAS" --no-color)
+        if [ "$SRA_PROBE" = "true" ]; then
+          args+=(--probe)
+          if [ "$SRA_OWN" = "true" ]; then args+=(--i-own-this-project); fi
+        fi
+        set +e
+        node "$GITHUB_ACTION_PATH/bin/cli.js" "${args[@]}"
+        code=$?
+        set -e
+        if [ -f "$RUNNER_TEMP/supabase-rls-audit.md" ]; then
+          cat "$RUNNER_TEMP/supabase-rls-audit.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "report=$RUNNER_TEMP/supabase-rls-audit.md" >> "$GITHUB_OUTPUT"
+        fi
+        exit $code
