@@ -1,5 +1,5 @@
-name: Supabase RLS Audit
-description: Find leaked Supabase secret keys, tables without RLS and open policies before they ship. Optional live check of what an anonymous visitor can read.
+name: Supabase Attacker View Audit
+description: "See your Supabase app like an attacker: leaked secret keys, tables without RLS, open policies. Optional anon-key probe."
 author: Max
 branding:
   icon: shield

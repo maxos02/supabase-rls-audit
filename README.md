@@ -111,7 +111,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: maxos02/supabase-rls-audit@v0.1.0
+      - uses: maxos02/supabase-rls-audit@v0.1.1
         with:
           fail-on: high
 ```

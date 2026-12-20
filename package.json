@@ -1,6 +1,6 @@
 {
   "name": "supabase-rls-audit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "See your Supabase app the way an attacker does: tables anyone can read with your public key, secret keys leaked into browser code, and open RLS policies in your migrations. One command, no database password. Made for Lovable, Bolt and other Supabase apps.",
   "type": "module",
   "bin": {
