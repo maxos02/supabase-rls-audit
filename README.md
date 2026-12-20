@@ -1,5 +1,9 @@
 # supabase-rls-audit
 
+[![test](https://github.com/maxos02/supabase-rls-audit/actions/workflows/test.yml/badge.svg)](https://github.com/maxos02/supabase-rls-audit/actions/workflows/test.yml)
+![license: MIT](https://img.shields.io/badge/license-MIT-green)
+![dependencies: 0](https://img.shields.io/badge/dependencies-0-blue)
+
 **See your Supabase app the way an attacker does.** One command. No database password.
 
 ```bash
@@ -106,8 +110,8 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: maxos02/supabase-rls-audit@v0
+      - uses: actions/checkout@v5
+      - uses: maxos02/supabase-rls-audit@v0.1.0
         with:
           fail-on: high
 ```
